@@ -39,7 +39,7 @@ src/
     useScrollReveal.js IntersectionObserver fade/slide-up
     useCarousel.js     autoplay, pause, swipe, arrows
   data/
-    content.js         ALL text + video IDs (search "REPLACE:")
+    content.js         ALL text + video IDs 
   styles/
     global.css         colours, spacing, typography, shared animations
 ```
