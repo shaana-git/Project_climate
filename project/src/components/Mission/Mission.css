@@ -1,0 +1,298 @@
+.mission {
+  background: var(--ink-850);
+}
+
+.mission__card {
+  position: relative;
+  border-radius: 36px;
+  padding: 64px 40px 40px;
+  text-align: center;
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(196, 179, 248, 0.22), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgba(142, 230, 196, 0.16), transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, rgba(255, 181, 160, 0.14), transparent 70%),
+    var(--ink-800);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--shadow-lg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Animated aurora border */
+.mission__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angle, 0deg), var(--mint), var(--sky), var(--lavender), var(--rose), var(--butter), var(--mint));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-spin 8s linear infinite;
+  opacity: 0.8;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.mission__top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.mission__mascot {
+  width: 110px;
+  height: 110px;
+  background: #fff8ee;
+  border-radius: 50%;
+  padding: 8px;
+  box-shadow: 0 0 0 6px rgba(196, 179, 248, 0.25), var(--shadow);
+}
+
+.mission__kicker {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--butter);
+}
+
+.mission__title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  max-width: 720px;
+}
+
+.mission__text {
+  max-width: 580px;
+  font-size: 1.12rem;
+  color: var(--text-soft);
+}
+
+.mission__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+}
+
+.mission__stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.mission__stats strong {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  background: var(--grad-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mission__stats span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+/* ---- Big main CTA ---- */
+.mission__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 40px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--on-pastel);
+  background: var(--grad-sunset);
+  background-size: 200% 100%;
+  box-shadow: 0 14px 40px rgba(255, 181, 160, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background-position 0.5s ease;
+}
+
+.mission__cta:hover {
+  transform: translateY(-4px) scale(1.03);
+  background-position: 100% 50%;
+  box-shadow: 0 20px 56px rgba(255, 181, 160, 0.6);
+}
+
+.mission__cta-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--peach);
+  animation: cta-ring 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cta-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25, 1.6);
+    opacity: 0;
+  }
+}
+
+.mission__cta-arrow {
+  transition: transform 0.25s ease;
+}
+
+.mission__cta:hover .mission__cta-arrow {
+  transform: translateX(6px);
+}
+
+/* ---- Action tiles ---- */
+.mission__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.action-tile {
+  --c: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px;
+  border-radius: 20px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.action-tile__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.action-tile__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-tile__body strong {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.08rem;
+  color: var(--c);
+  transition: color 0.25s ease;
+}
+
+.action-tile__body span {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  transition: color 0.25s ease;
+}
+
+.action-tile__go {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 800;
+  color: var(--c);
+  box-shadow: inset 0 0 0 1.5px var(--c);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.action-tile:hover {
+  transform: translateY(-6px);
+  background: var(--c);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--c) 35%, transparent);
+}
+
+.action-tile:hover .action-tile__body strong,
+.action-tile:hover .action-tile__body span {
+  color: var(--on-pastel);
+}
+
+.action-tile:hover .action-tile__icon {
+  transform: scale(1.15) rotate(-8deg);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.action-tile:hover .action-tile__go {
+  background: var(--on-pastel);
+  color: var(--c);
+  box-shadow: none;
+  transform: translateX(4px);
+}
+
+.action-tile--mint {
+  --c: var(--mint);
+}
+.action-tile--lavender {
+  --c: var(--lavender);
+}
+.action-tile--peach {
+  --c: var(--peach);
+}
+
+/* ---- Decorations ---- */
+.mission__lion,
+.mission__sprout {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  z-index: 0;
+}
+
+.mission__lion {
+  left: 5%;
+  top: 14%;
+}
+
+.mission__sprout {
+  right: 6%;
+  top: 20%;
+}
+
+@media (max-width: 900px) {
+  .mission__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .mission__lion,
+  .mission__sprout {
+    display: none;
+  }
+
+  .mission__card {
+    padding: 48px 20px 24px;
+  }
+}

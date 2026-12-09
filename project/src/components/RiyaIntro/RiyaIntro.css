@@ -1,0 +1,243 @@
+/* ---------- Video + greeting ---------- */
+.riya__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 48px;
+  margin-bottom: 64px;
+}
+
+.riya__video-wrap {
+  position: relative;
+}
+
+.riya__video-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 40px;
+  background: var(--grad-aurora);
+  filter: blur(40px);
+  opacity: 0.28;
+}
+
+.riya__video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--ink-800);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), var(--shadow-lg);
+}
+
+.riya__video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.riya__sound {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(12, 16, 21, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.riya__sound:hover {
+  background: var(--mint);
+  color: var(--on-pastel);
+  transform: translateY(-2px);
+}
+
+.riya__title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 12px;
+}
+
+.riya__intro {
+  color: var(--text-soft);
+  font-size: 1.12rem;
+}
+
+.riya__hint {
+  margin-top: 18px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--mint);
+}
+
+/* ---------- Trait cards: pop + tilt + gradient on hover ---------- */
+.riya__traits {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  perspective: 900px;
+}
+
+.trait-card {
+  /* per-card colours, set by modifier below */
+  --c1: var(--mint);
+  --c2: var(--sky);
+  --glow: rgba(142, 230, 196, 0.35);
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink-700);
+  border-radius: var(--radius-md);
+  padding: 26px 20px 24px;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), var(--shadow);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease, box-shadow 0.3s ease, color 0.3s ease;
+  cursor: default;
+  outline: none;
+}
+
+/* Top colour strip — the card's identity even at rest */
+.trait-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  z-index: 1;
+}
+
+/* Gradient fill + spotlight, faded in on hover */
+.trait-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(220px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.45), transparent 60%),
+    linear-gradient(145deg, var(--c1), var(--c2));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.trait-card:hover,
+.trait-card:focus-visible {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-10px) scale(1.05);
+  box-shadow: 0 24px 50px var(--glow), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  color: var(--on-pastel);
+  z-index: 2;
+}
+
+.trait-card:hover::after,
+.trait-card:focus-visible::after {
+  opacity: 1;
+}
+
+.trait-card__num {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--c1);
+  opacity: 0.35;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.trait-card:hover .trait-card__num {
+  color: var(--on-pastel);
+  opacity: 0.25;
+}
+
+.trait-card__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  font-size: 1.7rem;
+  line-height: 1;
+  margin-bottom: 16px;
+  background: color-mix(in srgb, var(--c1) 16%, transparent);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.trait-card:hover .trait-card__icon {
+  transform: scale(1.18) rotate(-10deg);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.trait-card__title {
+  font-size: 1.18rem;
+  margin-bottom: 8px;
+  color: var(--c1);
+  transition: color 0.3s ease;
+}
+
+.trait-card:hover .trait-card__title {
+  color: var(--on-pastel);
+}
+
+.trait-card__text {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.trait-card:hover .trait-card__text {
+  color: rgba(16, 21, 28, 0.82);
+}
+
+/* Colour modifiers */
+.trait-card--mint {
+  --c1: var(--mint);
+  --c2: #b8f2dc;
+  --glow: rgba(142, 230, 196, 0.35);
+}
+.trait-card--sky {
+  --c1: var(--sky);
+  --c2: var(--lavender);
+  --glow: rgba(159, 212, 255, 0.35);
+}
+.trait-card--butter {
+  --c1: var(--butter);
+  --c2: var(--peach);
+  --glow: rgba(255, 224, 143, 0.32);
+}
+.trait-card--peach {
+  --c1: var(--peach);
+  --c2: var(--rose);
+  --glow: rgba(255, 181, 160, 0.35);
+}
+.trait-card--lavender {
+  --c1: var(--lavender);
+  --c2: var(--rose);
+  --glow: rgba(196, 179, 248, 0.38);
+}
+
+@media (max-width: 1024px) {
+  .riya__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .riya__traits {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .riya__traits {
+    grid-template-columns: 1fr;
+  }
+}

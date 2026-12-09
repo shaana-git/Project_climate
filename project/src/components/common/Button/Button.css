@@ -1,0 +1,138 @@
+/* ============================================================
+   Button — soft pastel pills that glow on dark backgrounds.
+   ============================================================ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px; /* kid-friendly tap target */
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--on-pastel);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+  will-change: transform;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Shine sweep that crosses the button on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+/* Arrow / icon nudges forward on hover */
+.btn__icon {
+  display: inline-grid;
+  place-items: center;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .btn__icon {
+  transform: translateX(4px);
+}
+
+/* ---- Colour variants ---- */
+.btn--green {
+  background: var(--mint);
+  box-shadow: 0 8px 24px rgba(142, 230, 196, 0.3);
+}
+.btn--green:hover {
+  box-shadow: 0 12px 32px rgba(142, 230, 196, 0.45);
+}
+
+.btn--yellow {
+  background: var(--butter);
+  box-shadow: 0 8px 24px rgba(255, 224, 143, 0.28);
+}
+.btn--yellow:hover {
+  box-shadow: 0 12px 32px rgba(255, 224, 143, 0.45);
+}
+
+.btn--coral {
+  background: var(--peach);
+  box-shadow: 0 8px 24px rgba(255, 181, 160, 0.3);
+}
+.btn--coral:hover {
+  box-shadow: 0 12px 32px rgba(255, 181, 160, 0.45);
+}
+
+.btn--blue {
+  background: var(--sky);
+  box-shadow: 0 8px 24px rgba(159, 212, 255, 0.28);
+}
+
+.btn--purple {
+  background: var(--lavender);
+  box-shadow: 0 8px 24px rgba(196, 179, 248, 0.3);
+}
+
+/* Aurora gradient — the hero "main action" */
+.btn--aurora {
+  background: var(--grad-aurora);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 10px 30px rgba(142, 230, 196, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-position 0.6s ease;
+}
+.btn--aurora:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 14px 40px rgba(159, 212, 255, 0.45);
+}
+
+/* Glass — see-through outline for secondary actions on video/dark */
+.btn--ghost,
+.btn--glass {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.btn--ghost:hover,
+.btn--glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---- Sizes ---- */
+.btn--sm {
+  padding: 10px 20px;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+.btn--lg {
+  padding: 18px 34px;
+  font-size: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::after {
+    display: none;
+  }
+}

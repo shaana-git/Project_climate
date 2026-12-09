@@ -1,0 +1,305 @@
+/* ---------- Endless reel ---------- */
+.reel {
+  /* break out of the container to span the full viewport */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  padding: 26px 0 30px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.reel__track {
+  display: flex;
+  width: max-content;
+  animation: reel-scroll 55s linear infinite;
+}
+
+.reel:hover .reel__track {
+  animation-play-state: paused;
+}
+
+.reel__group {
+  display: flex;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+@keyframes reel-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Short card (vertical 9:16 video) ---------- */
+.short {
+  --c1: var(--lavender);
+  --c2: var(--rose);
+  --glow: rgba(196, 179, 248, 0.4);
+  flex: 0 0 220px;
+  border-radius: 22px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.short:hover,
+.short:focus-visible {
+  transform: translateY(-12px) scale(1.04);
+  box-shadow: 0 24px 50px var(--glow), 0 0 0 2px var(--c1);
+}
+
+.short__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ink-700);
+}
+
+.short__media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.short:hover .short__media > img {
+  transform: scale(1.08);
+}
+
+/* Illustrated cover (until a real Short ID is added) */
+.short__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 32%;
+  background:
+    radial-gradient(80% 50% at 50% 35%, rgba(255, 255, 255, 0.35), transparent 70%),
+    linear-gradient(160deg, var(--c1) 0%, var(--c2) 100%);
+}
+
+.short__emoji {
+  font-size: 4.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.25));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.short:hover .short__emoji {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.short__bubbles {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.5) 0 6px, transparent 7px),
+    radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.35) 0 10px, transparent 11px),
+    radial-gradient(circle at 76% 52%, rgba(255, 255, 255, 0.3) 0 5px, transparent 6px),
+    radial-gradient(circle at 22% 60%, rgba(255, 255, 255, 0.25) 0 12px, transparent 13px);
+}
+
+/* Bottom gradient so title is readable over any thumbnail */
+.short__media::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0 0;
+  background: linear-gradient(180deg, transparent, rgba(12, 16, 21, 0.92));
+  pointer-events: none;
+}
+
+.short__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(12, 16, 21, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.short__badge img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.short__time {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(12, 16, 21, 0.55);
+  z-index: 2;
+}
+
+.short__play {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  padding-left: 3px;
+  border-radius: 50%;
+  color: var(--on-pastel);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.2), 0 10px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0.85;
+  transform: scale(0.9);
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+  z-index: 2;
+}
+
+.short:hover .short__play {
+  opacity: 1;
+  transform: scale(1.1);
+  background: var(--c1);
+}
+
+.short__title {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: left;
+  color: #fff;
+  z-index: 2;
+}
+
+/* Colour variants */
+.short--mint {
+  --c1: var(--mint);
+  --c2: var(--sky);
+  --glow: rgba(142, 230, 196, 0.4);
+}
+.short--sky {
+  --c1: var(--sky);
+  --c2: var(--lavender);
+  --glow: rgba(159, 212, 255, 0.4);
+}
+.short--butter {
+  --c1: var(--butter);
+  --c2: var(--peach);
+  --glow: rgba(255, 224, 143, 0.35);
+}
+.short--peach {
+  --c1: var(--peach);
+  --c2: var(--rose);
+  --glow: rgba(255, 181, 160, 0.4);
+}
+.short--lavender {
+  --c1: var(--lavender);
+  --c2: var(--rose);
+  --glow: rgba(196, 179, 248, 0.4);
+}
+
+/* ---------- Footer row ---------- */
+.shorts__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.shorts__hint {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+/* ---------- Pop-up player ---------- */
+.short-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(6, 8, 12, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: modal-in 0.25s ease;
+}
+
+.short-modal__frame {
+  position: relative;
+  height: min(82vh, 720px);
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--lavender);
+}
+
+.short-modal__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.short-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 800;
+  color: var(--on-pastel);
+  background: var(--lavender);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .short {
+    flex-basis: 170px;
+  }
+
+  .short__emoji {
+    font-size: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel__track {
+    animation: none;
+  }
+
+  .reel {
+    overflow-x: auto;
+  }
+}

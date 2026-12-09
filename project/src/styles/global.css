@@ -1,0 +1,389 @@
+/* ============================================================
+   global.css — design tokens, reset, typography, shared helpers
+   Theme: "night garden" — a deep ink base (dark, calm, cinematic)
+   with soft pastel pops (mint, peach, lavender, sky, butter).
+   Pastels glow against the dark without shouting.
+   ============================================================ */
+
+:root {
+  /* ---- Dark base ---- */
+  --ink-900: #0c1015; /* page background */
+  --ink-850: #10151c; /* alternate section */
+  --ink-800: #151b24; /* raised surface */
+  --ink-700: #1c2430; /* cards */
+  --ink-600: #2a3443; /* borders */
+  --ink-500: #3a4657;
+
+  /* ---- Pastel pops ---- */
+  --mint: #8ee6c4;
+  --mint-deep: #4fc79c;
+  --peach: #ffb5a0;
+  --peach-deep: #ff8f73;
+  --lavender: #c4b3f8;
+  --lavender-deep: #9d87f0;
+  --sky: #9fd4ff;
+  --sky-deep: #62b4f5;
+  --butter: #ffe08f;
+  --butter-deep: #f6c552;
+  --rose: #f7a9c8;
+
+  /* ---- Text ---- */
+  --text: #eef2f7;
+  --text-soft: #a7b1bf;
+  --text-faint: #6f7b8b;
+  --on-pastel: #10151c; /* dark text on pastel fills */
+
+  /* ---- Signature gradients ---- */
+  --grad-aurora: linear-gradient(120deg, var(--mint) 0%, var(--sky) 45%, var(--lavender) 100%);
+  --grad-sunset: linear-gradient(120deg, var(--butter) 0%, var(--peach) 55%, var(--rose) 100%);
+  --grad-dream: linear-gradient(120deg, var(--lavender) 0%, var(--rose) 100%);
+
+  /* ---- Legacy aliases (kept so older selectors still resolve) ---- */
+  --dark: var(--ink-900);
+  --dark-soft: var(--text-soft);
+  --white: #ffffff;
+  --cream: var(--ink-900);
+  --green: var(--mint);
+  --green-dark: var(--mint-deep);
+  --yellow: var(--butter);
+  --yellow-dark: var(--butter-deep);
+  --blue: var(--sky);
+  --blue-dark: var(--sky-deep);
+  --coral: var(--peach);
+  --coral-dark: var(--peach-deep);
+  --purple: var(--lavender);
+  --purple-dark: var(--lavender-deep);
+
+  /* Shape, depth, rhythm (8px spacing system) */
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --container: 1180px;
+  --nav-h: 76px;
+
+  /* Type */
+  --font-head: 'Fredoka', 'Baloo 2', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink-900);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Sticky-footer layout: footer always sits at the very bottom */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root > main {
+  flex: 1;
+}
+
+img,
+svg,
+iframe,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--on-pastel);
+}
+
+/* Visible focus for keyboard users, everywhere */
+:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: min(var(--container), 100% - 32px);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: calc(var(--nav-h) + 8px);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 112px 0;
+  }
+}
+
+/* Section backgrounds — dark, each with a faint pastel glow */
+.section--cream,
+.section--green,
+.section--yellow,
+.section--blue,
+.section--coral,
+.section--purple {
+  background-color: var(--ink-900);
+}
+
+.section--green {
+  background-image: radial-gradient(60% 50% at 15% 0%, rgba(142, 230, 196, 0.1), transparent 70%);
+}
+.section--yellow {
+  background-color: var(--ink-850);
+  background-image: radial-gradient(55% 45% at 85% 10%, rgba(255, 224, 143, 0.08), transparent 70%);
+}
+.section--purple {
+  background-image: radial-gradient(60% 50% at 50% 0%, rgba(196, 179, 248, 0.11), transparent 70%);
+}
+.section--blue {
+  background-image: radial-gradient(60% 50% at 80% 0%, rgba(159, 212, 255, 0.1), transparent 70%);
+}
+.section--coral {
+  background-image: radial-gradient(60% 50% at 20% 0%, rgba(255, 181, 160, 0.1), transparent 70%);
+}
+
+/* ---------- Section headers ---------- */
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.section-head__kicker {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.section-head__title {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+}
+
+.section-head__sub {
+  margin-top: 14px;
+  color: var(--text-soft);
+  font-size: 1.1rem;
+}
+
+/* Gradient text helper */
+.grad-text {
+  background: var(--grad-aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Kicker colour accents — soft tinted pills on dark */
+.accent--yellow {
+  background: rgba(255, 224, 143, 0.14);
+  color: var(--butter);
+  box-shadow: inset 0 0 0 1px rgba(255, 224, 143, 0.35);
+}
+.accent--blue {
+  background: rgba(159, 212, 255, 0.14);
+  color: var(--sky);
+  box-shadow: inset 0 0 0 1px rgba(159, 212, 255, 0.35);
+}
+.accent--green {
+  background: rgba(142, 230, 196, 0.14);
+  color: var(--mint);
+  box-shadow: inset 0 0 0 1px rgba(142, 230, 196, 0.35);
+}
+.accent--coral {
+  background: rgba(255, 181, 160, 0.14);
+  color: var(--peach);
+  box-shadow: inset 0 0 0 1px rgba(255, 181, 160, 0.35);
+}
+.accent--purple {
+  background: rgba(196, 179, 248, 0.14);
+  color: var(--lavender);
+  box-shadow: inset 0 0 0 1px rgba(196, 179, 248, 0.35);
+}
+
+/* ---------- Scroll reveal (driven by useScrollReveal) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.is-visible .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Gentle stagger for grids of cards */
+.is-visible .reveal:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.is-visible .reveal:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.is-visible .reveal:nth-child(4) {
+  transition-delay: 0.24s;
+}
+.is-visible .reveal:nth-child(5) {
+  transition-delay: 0.32s;
+}
+.is-visible .reveal:nth-child(6) {
+  transition-delay: 0.4s;
+}
+
+/* ---------- Wave divider ---------- */
+.wave {
+  line-height: 0;
+}
+
+.wave svg {
+  width: 100%;
+  height: 56px;
+}
+
+.wave--flip {
+  transform: rotate(180deg);
+}
+
+/* ---------- Mascot shared animation classes ---------- */
+.m-float {
+  animation: m-float 6s ease-in-out infinite;
+}
+.m-bounce {
+  animation: m-bounce 4s ease-in-out infinite;
+}
+.m-sway {
+  animation: m-sway 7s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+/* Blinking eyes: scaleY on the eye group only */
+.mascot-blink {
+  animation: m-blink 4.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes m-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes m-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes m-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes m-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* ---------- Reduced motion: calm everything down ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
