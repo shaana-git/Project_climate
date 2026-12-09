@@ -1,0 +1,126 @@
+.riya__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.riya__bubble {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid var(--dark);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.riya__bubble svg {
+  width: 85%;
+  height: 85%;
+}
+
+.riya__bubble:hover {
+  transform: scale(1.06);
+}
+
+.riya__bubble.is-waving {
+  animation: riya-wave 0.8s ease;
+}
+
+@keyframes riya-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.05);
+  }
+  50% {
+    transform: rotate(7deg) scale(1.07);
+  }
+  75% {
+    transform: rotate(-5deg) scale(1.04);
+  }
+}
+
+.riya__speech {
+  max-width: 560px;
+}
+
+.riya__title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.riya__intro {
+  color: var(--dark-soft);
+  font-size: 1.1rem;
+}
+
+/* ---------- Trait cards ---------- */
+.riya__traits {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.trait-card {
+  background: var(--white);
+  border: 3px solid var(--dark);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trait-card:hover {
+  transform: translateY(-8px) rotate(-1.5deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.trait-card__icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  display: inline-block;
+  margin-bottom: 10px;
+  transition: transform 0.25s ease;
+}
+
+.trait-card:hover .trait-card__icon {
+  transform: scale(1.25) rotate(8deg);
+}
+
+.trait-card__title {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.trait-card__text {
+  color: var(--dark-soft);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1024px) {
+  .riya__traits {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .riya__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .riya__traits {
+    grid-template-columns: 1fr;
+  }
+}
