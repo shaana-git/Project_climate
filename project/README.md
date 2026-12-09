@@ -1,6 +1,6 @@
 # CliDemy — Kid-Friendly Homepage Redesign
 
-A playful, single-page homepage for **CliDemy** (Climate Education for Children), built with React + Vite. Bright colours, floating animal mascots, auto-moving realm panels, flip cards, clickable video shorts, and a confetti-filled CTA.
+A playful, single-page homepage for **CliDemy** (Climate Education for Children), built with React + Vite. Bright colours, floating animal mascots, auto-moving realm panels, flip cards and clickable video shorts.
 
 ## Tech
 
@@ -32,16 +32,9 @@ src/
   components/
     Navbar/            sticky nav + mobile hamburger
     Hero/              headline, Riya mascot, floating shapes
-    SubjectsCarousel/  auto-moving realm panels (useCarousel)
-    AgeCards/          flip cards (click/tap/Enter/Space)
-    Features/          "Why Kids Love CliDemy" grid
     VideoSection/      TV-frame featured video + clickable shorts
-    HowItWorks/        3 numbered steps
-    ParentsCorner/     trust points for parents & teachers
-    Testimonials/      quote slider with dots + arrows
-    FinalCTA/          confetti banner
     Footer/            links, socials, contact
-    common/            Button, SectionWrapper, Mascots, Confetti, BackToTop
+    common/            Button, SectionWrapper, Mascots, BackToTop
   hooks/
     useScrollReveal.js IntersectionObserver fade/slide-up
     useCarousel.js     autoplay, pause, swipe, arrows
